@@ -1,35 +1,6 @@
-import { useEffect, useState } from "react";
-
 import styles from "./info.module.css";
 
-export default function Layout({ anilist: src, episode }) {
-  const [animeOshiURL, setAnimeOshiURL] = useState(null);
-  const [animeOshiEmbedURL, setAnimeOshiEmbedURL] = useState(null);
-
-  useEffect(() => {
-    setAnimeOshiURL(null);
-    setAnimeOshiEmbedURL(null);
-    if (process.env.NEXT_PUBLIC_ENABLE_SPONSOR !== "true") return;
-    if (!navigator.language.startsWith("en") || !src || !src.id) return;
-    (async () => {
-      const res = await fetch(`/ao/?anilist_id=${src.id}`);
-      if (res.status !== 200) return;
-      try {
-        setAnimeOshiURL((await res.json()).url);
-      } catch {}
-    })();
-    (async () => {
-      if (!episode || !`${episode}`.match(/^\d+$/)) return;
-      const res = await fetch(`/ao/?anilist_id=${src.id}&episode_number=${Number(episode)}`);
-      if (res.status !== 200) return;
-      try {
-        setAnimeOshiEmbedURL(
-          `https://www.animeoshi.com/embed/anime/${(await res.json()).slug}/episode/${Number(episode)}/inline${window.matchMedia("(prefers-color-scheme: dark)").matches ? "" : "?theme=light"}`,
-        );
-      } catch {}
-    })();
-  }, [src, episode]);
-
+export default function Layout({ anilist: src }) {
   if (!src) {
     return <div></div>;
   }
@@ -156,16 +127,7 @@ export default function Layout({ anilist: src, episode }) {
             </tr>
             <tr>
               <td>External Links</td>
-              <td>
-                {externalLinks}
-                {process.env.NEXT_PUBLIC_ENABLE_SPONSOR === "true" && (
-                  <div className={animeOshiURL ? "" : styles.invisible}>
-                    <a href={animeOshiURL} target="_blank" rel="noopener noreferrer">
-                      AnimeOshi
-                    </a>
-                  </div>
-                )}
-              </td>
+              <td>{externalLinks}</td>
             </tr>
           </tbody>
         </table>
@@ -179,15 +141,6 @@ export default function Layout({ anilist: src, episode }) {
               }}
             />
           </a>
-          {process.env.NEXT_PUBLIC_ENABLE_SPONSOR === "true" && (
-            <iframe
-              src={animeOshiEmbedURL}
-              className={animeOshiEmbedURL ? "" : styles.invisible}
-              width="230"
-              height="40"
-              loading="lazy"
-            ></iframe>
-          )}
         </div>
       </div>
       <div className={styles.divider}></div>

@@ -695,9 +695,7 @@ const Index = () => {
                     <span>Share</span>
                   </button>
                 </div>
-                {!isSearching && (
-                  <Info anilist={anilistInfo} episode={selectedResult?.episode}></Info>
-                )}
+                {!isSearching && <Info anilist={anilistInfo}></Info>}
                 <ShareDialog
                   isOpen={showShareDialog}
                   onClose={() => setShowShareDialog(false)}

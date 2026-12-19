@@ -1,10 +1,8 @@
 import Head from "next/head";
-import { useRouter } from "next/router";
+
 import UserMenu from "./user-menu";
 
 export default function Layout({ children, title }) {
-  const router = useRouter();
-
   return (
     <>
       <Head>
